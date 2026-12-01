@@ -1,10 +1,19 @@
 
+
+#To begin, the proper packages must first be installed and loaded. 
+install.packages("shiny")
+install.packages("tidyverse")
+install.packages("ggplot2")
+install.packages("pastecs")
 library(shiny)
 library(tidyverse)
 library(ggplot2)
 library(pastecs)
 
 
+#To allow the Shiny App to create interactive visualizations, the ncd.csv dataset
+#is imported and properly reshaped. Since many of the variables in the original
+#dataset are redundant, the clean_ncd dataset was created for ease of navigating. 
 disease <- read.csv("ncd.csv", header=TRUE)
 
 clean_ncd <- disease %>% select(ParentLocation, SpatialDimValueCode, Location, 
@@ -13,10 +22,17 @@ clean_ncd <- disease %>% select(ParentLocation, SpatialDimValueCode, Location,
   rename( "Region"="ParentLocation", "Country"="Location", "Year"="Period",
           "Sex"="Dim1", "Mean"="FactValueNumeric", 
           "Abbreviation"="SpatialDimValueCode") %>%arrange(desc(Year), Country)
+
+
+#To ensure the Year variable does not display as a continuous variable, it is 
+#converted into an integer
 clean_ncd$Year <- as.integer(clean_ncd$Year)
 
 
-# Define UI for application that draws a histogram
+
+# Define UI for application that explores the relationship between countries and 
+#genders as it pertains to dying from a noncommunicable disease between 30-70 
+#years old.
 ui <- fluidPage(
   
   #Formatting & Setup
