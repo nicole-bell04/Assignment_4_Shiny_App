@@ -1,10 +1,10 @@
 
 
 #To begin, the proper packages must first be installed and loaded. 
-install.packages("shiny")
-install.packages("tidyverse")
-install.packages("ggplot2")
-install.packages("pastecs")
+#install.packages("shiny")
+#install.packages("tidyverse")
+#install.packages("ggplot2")
+#install.packages("pastecs")
 library(shiny)
 library(tidyverse)
 library(ggplot2)
