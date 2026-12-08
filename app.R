@@ -175,14 +175,23 @@ ui <- fluidPage(
     mainPanel(
         plotOutput("ncdPlot2", height="600px"),
         #verbatimTextOutput("ncdSummary1"),
-        dataTableOutput("ncdTable2a"),
-        dataTableOutput("ncdTable2b")
-                 
                )
     
-            ) 
-             
-         ),
+            ),
+    tags$br(),
+    
+          fluidRow(
+            column(6, textOutput("firstCountry2")),
+            column(6, textOutput("secondCountry2"))
+          ),
+    
+          fluidRow(
+            column(6, dataTableOutput("ncdTable2a")),
+            column(6, dataTableOutput("ncdTable2b"))
+          )  
+ 
+    ),
+
 
 #THIRD TAB: COMPARING COUNTRY GENDERS 
 tabPanel("Compare by Region",
@@ -347,6 +356,11 @@ server <- function(input, output) {
                                                   FactValueNumericHigh)%>% 
             rename("Lower 95% CI" = "FactValueNumericLow",
                    "Upper 95% CI" = "FactValueNumericHigh"))
+    
+    
+    #Outputs for Table Titles
+    output$firstCountry2 <- renderText({input$firstCountry2})
+    output$secondCountry2 <- renderText({input$secondCountry2})
     
     
 #THIRD TAB:
