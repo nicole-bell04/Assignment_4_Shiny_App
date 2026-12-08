@@ -1,4 +1,3 @@
-
 library(shiny)
 library(tidyverse)
 library(ggplot2)
@@ -130,23 +129,38 @@ ui <- fluidPage(
                  
                  tags$br(),
                  
-                 h3("Did You Know?")
-                 
-                 #textOutput("funFact")
-               ),
+            h3("Did You Know?"),
+            p("In 2021, about 18 million people died from a noncommunicable disease
+              before the age of 70. Around 82% of these early deaths happened in
+              low- and middle-income countries."),
+            p("Comparing two countries can show how much where you live affects
+              your health. Differences in income, healthcare access, diet, and
+              tobacco use can make the risk very different from one country to
+              the next."),
+            p("Try comparing a high-income country with a low-income country and
+              see how far apart their lines are!")
+        ),
                
                
-               # Show a plot of the generated distribution
-               mainPanel(
-                 plotOutput("ncdPlot2", height="600px"),
-                 #verbatimTextOutput("ncdSummary1"),
-                 dataTableOutput("ncdTable2a"),
-                 dataTableOutput("ncdTable2b")
-                 
+    # Outputs: One plot, one table for the first country, one table for the second.
+    mainPanel(
+        plotOutput("ncdPlot2", height="600px")
                )
-             ) 
-             
-             ),
+    
+            ),
+    tags$br(),
+    
+          fluidRow(
+            column(6, textOutput("firstCountry2")),
+            column(6, textOutput("secondCountry2"))
+          ),
+    
+          fluidRow(
+            column(6, dataTableOutput("ncdTable2a")),
+            column(6, dataTableOutput("ncdTable2b"))
+          )  
+ 
+    ),
 
 #THIRD TAB: COMPARING COUNTRY GENDERS 
 tabPanel("Compare by Region",
@@ -173,9 +187,18 @@ tabPanel("Compare by Region",
             
             tags$br(),
             
-            h3("Did You Know?")
-             
-           ),
+            h3("Did You Know?"),
+            p("The World Health Organization groups countries into six regions:
+              Africa, the Americas, South-East Asia, Europe, the Eastern
+              Mediterranean, and the Western Pacific."),
+            p("Even within one region, the risk of dying early from a
+              noncommunicable disease can vary a lot between countries. Access to
+              healthcare, screening, and treatment plays a big role."),
+            p("Cardiovascular diseases, such as heart attacks and strokes, cause
+              the most noncommunicable disease deaths worldwide, followed by
+              cancers, chronic respiratory diseases, and diabetes.")
+            
+        ),
            
            mainPanel(
              plotOutput("ncdPlot3", width="100%", height="800px")
@@ -211,7 +234,14 @@ tabPanel("Compare by Gender",
              tags$br(),
              
              h3("Did You Know?"),
-             p("Comparing male and female rates within the same country helps show differences in risk factor exposure and health outcomes over time.")
+             p("In most countries, men have a higher risk than women of dying early
+               from a noncommunicable disease."),
+             p("Part of this gap is linked to risk factors that are more common
+               among men in many countries, such as tobacco use and heavy alcohol
+               use."),
+             p("Reducing early deaths from noncommunicable diseases by one third by
+               2030 is one of the United Nations' Sustainable Development Goals
+               (Target 3.4).")
            ),
            
            mainPanel(
@@ -221,7 +251,8 @@ tabPanel("Compare by Gender",
            )
          )
 )
-)
+
+    )
 )
 
 
@@ -291,6 +322,11 @@ server <- function(input, output) {
                                                   FactValueNumericHigh)%>% 
        rename("Lower 95% CI" = "FactValueNumericLow",
               "Upper 95% CI" = "FactValueNumericHigh"))
+    
+    
+    #Outputs for Table Titles
+    output$firstCountry2 <- renderText({input$firstCountry2})
+    output$secondCountry2 <- renderText({input$secondCountry2})
     
     
 #THIRD TAB:
